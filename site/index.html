@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catcur: a cat that runs after your pointer</title>
+<meta name="description" content="A sticker cat that follows the pointer over every app on your Mac. It asks for no permissions and makes no network connections.">
+<link rel="canonical" href="https://catcur.ninggiangboy.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catcur.ninggiangboy.com/">
+<meta property="og:title" content="Catcur: a cat that runs after your pointer">
+<meta property="og:description" content="A sticker cat that follows the pointer over every app on your Mac.">
+<meta property="og:image" content="https://catcur.ninggiangboy.com/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <nav aria-label="Links">
+      <a href="https://ninggiangboy.com/">ninggiangboy</a>
+      <span aria-hidden="true">/</span>
+      <span>Catcur</span>
+      <span aria-hidden="true">/</span>
+      <a href="https://github.com/ninggiangboy/Catcur">github</a>
+    </nav>
+
+    <div class="intro">
+      <img src="/images/icon.png" width="56" height="56" alt="">
+      <h1>A cat that runs after your pointer</h1>
+      <p>Catcur is a sticker cat that lives over every app on your Mac. A laser dot marks the exact point you click, and the cat stops beside it, never on top of it.</p>
+      <a class="button" href="/playground">Try it in your browser</a>
+      <p class="meta">macOS 14 or later · Apple silicon and Intel</p>
+      <p class="note">Version 1.0 is not released yet. For now you <a href="#build">build it from source</a>.</p>
+    </div>
+  </header>
+
+  <figure class="stage">
+    <div id="desk">
+      <canvas id="cat" role="img" aria-label="Catcur following the pointer"></canvas>
+      <canvas id="laser" aria-hidden="true"></canvas>
+    </div>
+    <figcaption>Move your pointer here, then click. <a href="/playground">Open the playground</a></figcaption>
+  </figure>
+
+  <div class="details">
+    <section aria-labelledby="does">
+      <h2 id="does">What it does</h2>
+      <ul>
+        <li><h3>Follows</h3><p>It looks first, then runs, brakes and sits beside the pointer. Its eyes stay on the dot.</p></li>
+        <li><h3>Plays</h3><p>Click near it and it swats, click far away and it pounces. Drift the pointer gently and it stalks.</p></li>
+        <li><h3>Reacts</h3><p>Scroll to make it roll. Shake the pointer gently to make it purr, hard to make it dizzy.</p></li>
+        <li><h3>Rests</h3><p>It grooms and yawns, tucks its legs in after 14 seconds and sleeps after 32.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="way">
+      <h2 id="way">It stays out of the way</h2>
+      <ul>
+        <li><h3>Text</h3><p>Over text, it stands off the line you are on. While you type, it shrinks and moves aside.</p></li>
+        <li><h3>Menus</h3><p>When a menu opens, it shrinks and stands beside it.</p></li>
+        <li><h3>Fullscreen</h3><p>It hides with the app in front. With Reduce Motion on, it only walks.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cats-title">
+      <h2 id="cats-title">Four cats</h2>
+      <p>They share one skeleton, so every move works for each. Every cat has four or five coats.</p>
+      <div class="cats" id="cats">
+        <figure><canvas data-pose="sit" data-cat="catcur" data-w="112" data-h="120" data-y="104" data-yaw="1.05" data-x="62" aria-hidden="true"></canvas><figcaption>Luna</figcaption></figure>
+        <figure><canvas data-pose="sit" data-cat="mochi" data-w="112" data-h="120" data-y="104" data-yaw="1.05" data-x="62" aria-hidden="true"></canvas><figcaption>Mochi</figcaption></figure>
+        <figure><canvas data-pose="sit" data-cat="bong" data-w="112" data-h="120" data-y="104" data-yaw="1.05" data-x="62" aria-hidden="true"></canvas><figcaption>Cotton</figcaption></figure>
+        <figure><canvas data-pose="sit" data-cat="siamese" data-w="112" data-h="120" data-y="104" data-yaw="1.05" data-x="62" aria-hidden="true"></canvas><figcaption>Siamese</figcaption></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy">
+      <h2 id="privacy">It asks for nothing</h2>
+      <p>No permissions, no account and no network connections. To stay clear of your typing it learns only how long ago a key was pressed, never which key.</p>
+    </section>
+
+    <section aria-labelledby="limits">
+      <h2 id="limits">Known limits</h2>
+      <ul>
+        <li><h3>Hiding the system cursor</h3><p>It relies on an undocumented macOS property, so an update could break it. The cursor may reappear over the Dock.</p></li>
+        <li><h3>Custom text cursors and menus</h3><p>A page with its own text cursor, or a menu drawn inside a web page, is not recognized.</p></li>
+        <li><h3>Still to do</h3><p>There are no sounds yet, and the app uses more CPU than its <a href="https://github.com/ninggiangboy/Catcur/blob/main/docs/performance-results.md">targets</a> allow.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="build">
+      <h2 id="build">Build it</h2>
+      <p>With Xcode installed, this builds <code>build/Catcur.app</code>, signed for your Mac only. It has no Dock icon: look for the cat head in the menu bar.</p>
+      <div class="command">
+        <code id="command">git clone https://github.com/ninggiangboy/Catcur &amp;&amp; cd Catcur &amp;&amp; scripts/build-app.sh</code>
+        <button type="button" id="copy">Copy</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>A personal project.</p>
+      <p><a href="https://github.com/ninggiangboy/Catcur#readme">Read the guide</a> <a href="https://github.com/ninggiangboy/Catcur/issues">Report a problem</a></p>
+    </footer>
+  </div>
+</main>
+
+<script src="/cat-art.js"></script>
+<script src="/cat-brain.js"></script>
+<script src="/cat-stage.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>

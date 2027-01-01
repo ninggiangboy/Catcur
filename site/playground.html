@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catcur playground: try the cat in your browser</title>
+<meta name="description" content="Move the pointer and the cat follows. Click, scroll and shake to see what it does, and choose among four cats and their coats.">
+<link rel="canonical" href="https://catcur.ninggiangboy.com/playground">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catcur.ninggiangboy.com/playground">
+<meta property="og:title" content="Catcur playground">
+<meta property="og:description" content="A cat that runs after your pointer. Try it in your browser.">
+<meta property="og:image" content="https://catcur.ninggiangboy.com/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E3E0F3">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<link rel="preload" href="/fonts/be-vietnam-pro-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/playground.css">
+</head>
+<body>
+<main>
+  <div class="screen">
+    <header class="menubar">
+      <nav aria-label="Links">
+        <a class="brand" href="/">Catcur</a>
+        <a href="https://github.com/ninggiangboy/Catcur">GitHub</a>
+        <a href="#moves">Moves</a>
+      </nav>
+      <button type="button" id="status" class="status" aria-haspopup="true" aria-expanded="false" aria-controls="app-menu" aria-label="Catcur menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="currentColor" d="M2.6 2.9c0-.9 1-1.3 1.7-.8L7 4.2a9 9 0 0 1 4 0l2.7-2.1c.7-.5 1.7-.1 1.7.8v6.6c0 3.7-2.9 6-6.4 6s-6.4-2.3-6.4-6z"/>
+          <g id="eyes-open"><circle cx="6.6" cy="10.6" r="1.1" fill="#FFF"/><circle cx="11.4" cy="10.6" r="1.1" fill="#FFF"/></g>
+          <path id="eyes-closed" d="M5.3 10.3q1.3 1.3 2.6 0M10.1 10.3q1.3 1.3 2.6 0" fill="none" stroke="#FFF" stroke-width="1.2" stroke-linecap="round" hidden/>
+        </svg>
+      </button>
+      <span id="clock" class="clock"></span>
+    </header>
+
+    <div class="desk" id="desk">
+      <div class="headline">
+        <h1>Catcur</h1>
+        <p>Move the pointer and the cat follows. Click near it to swat, far away to pounce. Drift the laser dot gently in front of it and it stalks. Shake gently to make it purr, hard to make it dizzy. Right-click for a menu and it makes room.</p>
+      </div>
+
+      <div class="window">
+        <div class="titlebar" aria-hidden="true"><span></span><span></span><span></span><b>Notes</b></div>
+        <textarea id="note" aria-label="A note to type in" spellcheck="false">Put the pointer here and the cat steps off your line.
+Start typing and it shrinks out of the way.</textarea>
+      </div>
+
+      <div class="menu" id="app-menu" hidden></div>
+      <div class="menu context" id="context-menu" hidden></div>
+      <canvas id="cat" class="layer cat-layer" role="img" aria-label="A cat following the pointer"></canvas>
+      <canvas id="laser" class="layer laser-layer" aria-hidden="true"></canvas>
+    </div>
+
+    <aside class="picker" aria-label="Choose a cat">
+      <h2>Cat</h2>
+      <div class="cats" id="cats"></div>
+      <h2>Color <span id="coat-name"></span></h2>
+      <div class="coats" id="coats"></div>
+      <h2>Size</h2>
+      <div class="sizes" id="sizes"></div>
+    </aside>
+
+    <div class="dock">
+      <span id="state" class="state" aria-live="polite">Sitting</span>
+      <div class="pills" id="actions"></div>
+      <div class="pills toggles">
+        <button type="button" class="pill dark" id="toggle-laser" aria-pressed="true">Laser dot</button>
+        <button type="button" class="pill dark" id="toggle-cursor" aria-pressed="false">Hide cursor</button>
+        <button type="button" class="pill dark" id="toggle-sleep" aria-pressed="false">Put to sleep</button>
+        <button type="button" class="pill" id="open-menu">Open a menu</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="moves" id="moves" aria-labelledby="moves-title">
+    <h2 id="moves-title">Moves</h2>
+    <p class="lead">Choose a card to see the move on the screen above, in the cat and color you picked.</p>
+    <div class="grid" id="move-cards"></div>
+  </section>
+
+  <section class="directions" aria-labelledby="directions-title">
+    <h2 id="directions-title">Turns any way</h2>
+    <p class="lead">There are no sprites. Every frame is drawn from one 3D skeleton.</p>
+    <div class="row" id="direction-cards"></div>
+  </section>
+
+  <footer>
+    <p>The app is a port of this same cat to Swift. In a browser it stays inside the page.</p>
+    <p><a href="/">About Catcur</a> <a href="https://github.com/ninggiangboy/Catcur">Source</a> <a href="https://github.com/ninggiangboy/Catcur/issues">Report a problem</a></p>
+  </footer>
+</main>
+
+<script src="/cat-art.js"></script>
+<script src="/cat-brain.js"></script>
+<script src="/cat-stage.js"></script>
+<script src="/playground.js"></script>
+</body>
+</html>

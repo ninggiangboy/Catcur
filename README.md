@@ -2,6 +2,8 @@
 
 A sticker cat that runs after the pointer over every app. A menu bar app for macOS 14 or later, on Apple silicon and Intel. It asks for no permissions and makes no network connections.
 
+[See what it does](https://catcur.ninggiangboy.com/), or [try it in your browser](https://catcur.ninggiangboy.com/playground).
+
 Version 1.0 is not released yet: the CPU targets are not met ([results](docs/performance-results.md)), and several behaviors still need testing on real hardware ([findings](docs/platform-findings.md)).
 
 ## Install
@@ -39,10 +41,23 @@ scripts/release.sh       # universal DMG; see the script for signing and notariz
 
 `scripts/export-reference-poses.sh` regenerates the test fixture after `docs/design/source/catcur.js` changes.
 
+## Website
+
+`site/` is the landing page and the playground, static files with no build step. Publish it with:
+
+```sh
+cf deploy site
+```
+
+`cloudflare.config.ts` holds the Worker name and the domain. To preview locally, run `python3 -m http.server -d site` and open `/playground.html`.
+
+`site/cat-art.js` and `site/cat-brain.js` are a port of `Sources/CatcurCore`. `swift test` compares the two, so a change to the drawing or the behavior has to be made in both.
+
 ## Layout
 
 - `Sources/CatcurCore/`: poses, drawing, behavior and gestures. No AppKit; time is passed in.
 - `Sources/Catcur/`: windows, input, menu and settings.
+- `site/`: the website.
 - `Sources/CatcurCore/Tuning.swift`: every behavior threshold.
 
 [Requirements](docs/requirements.md) and [design spec](docs/design/design-spec.md).
