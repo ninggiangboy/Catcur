@@ -30,6 +30,11 @@ final class CatController {
     private var lastPointer = SIMD2<Double>.zero
     private var lastKeyTime = 0.0
     private var shapeCheckTime = 0.0
+    private var lastShape: TextSignals.Shape?
+    private var screenshotCheckUntil = 0.0
+    /// The cat and the dot are off screen so that a screenshot can pick the windows under them.
+    private var takingScreenshot = false
+    private var screenshotWatch: Timer?
 
     init(settings: Settings, bench: Bench? = nil) {
         self.settings = settings
@@ -41,9 +46,10 @@ final class CatController {
         bench?.pointer(at: CACurrentMediaTime()) ?? Screens.flip(NSEvent.mouseLocation)
     }
 
-    /// Whether the cat can be seen at all: shown, unlocked, awake displays and not covered.
+    /// Whether the cat can be seen at all: shown, unlocked, awake displays, not covered and not
+    /// in the way of a screenshot.
     private var isRunning: Bool {
-        preferences.showCat && !screenLocked && !displaysAsleep && !occluded && !awaitingEntrance
+        preferences.showCat && !screenLocked && !displaysAsleep && !occluded && !awaitingEntrance && !takingScreenshot
     }
 
     func start() {
@@ -145,7 +151,11 @@ final class CatController {
             brain.pointerMoved(to: pointer, at: now)
             laser.wake()
         }
-        if bench == nil { watchText(at: now) }
+        if bench == nil { watchSignals(at: now) }
+        if takingScreenshot {
+            refreshRunning()
+            return
+        }
         brain.update(to: now)
         if brain.state != lastState {
             lastState = brain.state
@@ -157,17 +167,46 @@ final class CatController {
     }
 
     /// Polled rather than observed: neither signal sends events without a permission.
-    private func watchText(at now: Double) {
+    private func watchSignals(at now: Double) {
         let keyTime = now - TextSignals.secondsSinceKeyPress
         if keyTime > lastKeyTime + 0.02 {
             lastKeyTime = keyTime
-            if !TextSignals.isShortcutHeld { brain.typed(at: now) }
+            if TextSignals.isShortcutHeld {
+                // Screenshot mode is usually entered by a shortcut, before the pointer moves.
+                screenshotCheckUntil = now + 2
+            } else {
+                brain.typed(at: now)
+            }
         }
         // Reading the pointer's shape costs more, so it is read less often while the cat is calm.
-        if now - shapeCheckTime >= (clock.rate >= Tuning.activeFPS ? 0.1 : 0.5) {
+        if now - shapeCheckTime >= (clock.rate >= Tuning.activeFPS || now < screenshotCheckUntil ? 0.1 : 0.5) {
             shapeCheckTime = now
-            brain.setOverText(TextSignals.isPointerOverText, at: now)
+            let shape = TextSignals.pointerShape
+            brain.setOverText(TextSignals.isText(shape), at: now)
+            // Screenshot mode brings its own pointer, so the window list is read only around a
+            // change of shape or a shortcut. The overlay may appear a moment later.
+            if shape != lastShape {
+                lastShape = shape
+                screenshotCheckUntil = max(screenshotCheckUntil, now + 1)
+            }
+            if now < screenshotCheckUntil && ScreenshotOverlay.isOnScreen { leaveForScreenshot() }
         }
+    }
+
+    private func leaveForScreenshot() {
+        takingScreenshot = true
+        let watch = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
+            guard let self, !ScreenshotOverlay.isOnScreen else { return }
+            screenshotWatch?.invalidate()
+            screenshotWatch = nil
+            takingScreenshot = false
+            lastShape = nil
+            // Keys that drove the screenshot are not typing.
+            lastKeyTime = CACurrentMediaTime() - TextSignals.secondsSinceKeyPress
+            refreshRunning()
+        }
+        RunLoop.main.add(watch, forMode: .common)
+        screenshotWatch = watch
     }
 
     private func draw() {
@@ -226,7 +265,7 @@ final class CatController {
 
     /// Starts or stops drawing to match what is visible, and keeps the cursor safe.
     private func refreshRunning() {
-        if preferences.showCat && !screenLocked && !displaysAsleep && !awaitingEntrance {
+        if preferences.showCat && !screenLocked && !displaysAsleep && !awaitingEntrance && !takingScreenshot {
             if !catPanel.isVisible { catPanel.orderFrontRegardless() }
         } else {
             catPanel.orderOut(nil)

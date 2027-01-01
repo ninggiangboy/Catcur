@@ -18,3 +18,12 @@ The five points the requirements ask to prove on a real Mac. Tested 2027-01-01 o
 - **A covered panel reports itself through `occlusionState`.** That is what stops drawing and brings the cursor back in fullscreen.
 - **`SetsCursorInBackground` with `CGDisplayHideCursor` works on macOS 27.2.1** with a local signature. It has not been tried with the hardened runtime.
 - `CGCursorIsVisible` still answers, and was used for the checks above.
+
+## Window screenshots pick overlay panels
+
+Measured 2027-01-01 on macOS 27.2.1 by running `screencapture -i -W` over a test window and reading the size of the captured image.
+
+- The picker takes the topmost window under the pointer, even one with `ignoresMouseEvents`, and at any window level tried (102 to 2147483628).
+- `sharingType = .none` is worse: the panel is still picked, and the capture then fails with "could not create image from window".
+- A window drawn by a view is skipped where its pixels are transparent. A window whose content is a `CALayer` with an image or `IOSurface` is picked over its whole frame, which rules out leaving a transparent spot under the pointer.
+- Cmd+Shift+4 starts a `screencapture` process with a full-screen window at layer 1498, and changes the pointer's shape. The app hides its panels while that window is on screen.

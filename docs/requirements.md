@@ -111,6 +111,14 @@ Added 2027-01-01 at the user's request; it is not in the source document.
 - After a key press the cat shrinks to 45% and moves off the line. It comes back when the pointer moves more than 8 pt or clicks.
 - Both work without any permission. The app learns only how long ago a key was pressed, never which key, and does not know where the text cursor is.
 
+### Stay out of screenshots
+
+Added 2027-01-01 to fix window screenshots, which picked the cat's panels instead of the window under the pointer.
+
+- While the system's screenshot tool is picking an area or a window, the cat and the laser dot leave the screen. They return when it closes.
+- Detection: after a shortcut or a change of the pointer's shape, look for the `screencapture` overlay in `CGWindowListCopyWindowInfo`. This needs no permission.
+- Screenshot tools from other developers are not detected.
+
 ### Shrink when a menu opens
 
 When the user opens a context menu, a menu bar menu or a submenu, the cat shrinks and makes room for it.
