@@ -4,7 +4,7 @@ A sticker cat that runs after the pointer over every app. A menu bar app for mac
 
 [See what it does](https://catcur.ninggiangboy.com/), or [try it in your browser](https://catcur.ninggiangboy.com/playground).
 
-Version 0.1.1 is an early release. 1.0 waits on the CPU targets, which are not met ([results](docs/performance-results.md)), and on testing several behaviors on real hardware ([findings](docs/platform-findings.md)).
+This is an early release. 1.0 waits on the CPU targets, which are not met ([results](docs/performance-results.md)), and on testing several behaviors on real hardware ([findings](docs/platform-findings.md)).
 
 ## Install
 
@@ -50,7 +50,7 @@ scripts/release.sh       # universal DMG; see the script for signing and notariz
 
 ## Release
 
-Set the version in `Resources/Info.plist`, run `scripts/release.sh`, and attach the DMG to a GitHub release tagged `v<version>`. The website links to the latest release, so only the version number in `site/index.html` needs changing.
+Set the version in `Resources/Info.plist`, run `scripts/release.sh`, and attach the DMG to a GitHub release tagged `v<version>`. The website links to the latest release and shows no version number, so it needs no change.
 
 ## Website
 
