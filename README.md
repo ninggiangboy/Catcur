@@ -4,7 +4,7 @@ A sticker cat that runs after the pointer over every app. A menu bar app for mac
 
 [See what it does](https://catcur.ninggiangboy.com/), or [try it in your browser](https://catcur.ninggiangboy.com/playground).
 
-Version 0.1.0 is an early release. 1.0 waits on the CPU targets, which are not met ([results](docs/performance-results.md)), and on testing several behaviors on real hardware ([findings](docs/platform-findings.md)).
+Version 0.1.1 is an early release. 1.0 waits on the CPU targets, which are not met ([results](docs/performance-results.md)), and on testing several behaviors on real hardware ([findings](docs/platform-findings.md)).
 
 ## Install
 
@@ -20,6 +20,8 @@ Move the pointer and the cat follows. Click near it and it swats, click far away
 
 When the pointer is over text, or you start typing, the cat moves off the line so it does not cover what you write.
 
+While you take a screenshot, the cat and the dot leave the screen, so that you can pick the window under them.
+
 Pick one of four cats under **Cat** in the menu, and its coat under **Color**.
 
 **Control + Option + Command + C** hides or shows the system cursor, in case you cannot find the menu.
@@ -30,6 +32,7 @@ Pick one of four cats under **Cat** in the menu, and its coat under **Color**.
 - The system cursor may reappear over the Dock.
 - Text is recognized by the standard I-beam cursor. A page or app with its own text cursor, or an enlarged pointer, may not be recognized.
 - Menus drawn inside a web page or an app such as Figma are not detected, and neither are menus opened from the keyboard.
+- Only the macOS screenshot tool is recognized. With another one, picking a window may pick the cat's.
 - There are no sounds yet; the Sound option is silent.
 
 ## Build
