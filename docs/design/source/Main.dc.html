@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Catcur chạy thử</title>
+<script src="./support.js"></script>
+<script src="./catcur.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#B23A24}a:hover{color:#8E2B18}
+button:focus-visible{outline:3px solid #F0654A;outline-offset:2px}
+</style>
+</helmet>
+<div ref="{{ stage }}" onContextMenu="{{ openMenu }}" onPointerDown="{{ closeMenu }}" style="position: relative; min-height: 760px; box-sizing: border-box; overflow: hidden; background: #E3E0F3; color: #2B2444; font-family: 'Be Vietnam Pro', sans-serif; touch-action: none; user-select: none; display: flex; flex-direction: column; justify-content: space-between; padding: 40px">
+  <div style="position: relative; max-width: 420px">
+    <h1 style="margin: 0; font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">Catcur</h1>
+    <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55">Di chuột để mèo chạy theo. Click gần thì nó tát, click xa thì nó vồ. Rê chấm laser nhè nhẹ trước mặt, nó sẽ rình. Lắc nhẹ để nó rên rừ rừ, lắc mạnh để nó chóng mặt. Bấm chuột phải mở menu, nó thu nhỏ nhường chỗ.</p>
+  </div>
+  <canvas ref="{{ canvas }}" aria-label="Mèo Catcur chạy theo con trỏ" role="img" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+  <div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+    <span aria-live="polite" style="min-width: 128px; font-size: 15px; font-weight: 600">{{ label }}</span>
+    <sc-for list="{{ moves }}" as="m" hint-placeholder-count="8">
+      <button type="button" onClick="{{ m.go }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #FFFFFF; color: #2B2444; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer">{{ m.name }}</button>
+    </sc-for>
+    <button type="button" aria-pressed="{{ laserOn }}" onClick="{{ toggleLaser }}" style="margin-left: auto; height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #2B2444; color: #FFFFFF; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer">{{ laserLabel }}</button>
+    <button type="button" aria-pressed="{{ hiddenOn }}" onClick="{{ toggleCursor }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #2B2444; color: #FFFFFF; font: 600 15px 'Be Vietnam Pro', sans-serif; cursor: pointer">{{ cursorLabel }}</button>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: {{ menuX }}; top: {{ menuY }}; width: 210px; box-sizing: border-box; padding: 5px; border-radius: 10px; background: #F7F8FB; box-shadow: 0 0 0 1px rgba(43,36,68,.14), 0 14px 36px rgba(43,36,68,.28); display: flex; flex-direction: column">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+        <button type="button" onClick="{{ it.pick }}" onPointerEnter="{{ it.enter }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 6px; text-align: left; background: {{ it.bg }}; color: {{ it.ink }}; font: 500 14px 'Be Vietnam Pro', sans-serif">{{ it.name }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"range","default":1.4,"min":0.6,"max":2.4,"step":0.1},"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: 'sit', laser: true, hidden: false, menu: null, over: -1 };
+    this.shut = () => { this.setState({ menu: null }); this.cat && this.cat.menu(null); };
+    this.stage = (el) => { this.stageEl = el; };
+    this.canvas = (el) => { this.canvasEl = el; };
+  }
+  componentDidMount() { this.start(); }
+  componentDidUpdate(prev) { if (prev && prev.size !== this.props.size) { this.cat && this.cat.stop(); this.cat = null; this.start(); } }
+  componentWillUnmount() { this.cat && this.cat.stop(); clearTimeout(this.wait); }
+  start() {
+    if (!window.Catcur || !this.stageEl || !this.canvasEl) { this.wait = setTimeout(() => this.start(), 60); return; }
+    this.cat = window.Catcur.live(this.stageEl, this.canvasEl, (n) => this.setState({ now: n }), this.props.size ?? 1.4);
+    this.cat.laser(this.state.laser); this.cat.hideCursor(this.state.hidden);
+  }
+  pointer(laser, hidden) { this.setState({ laser, hidden }); if (this.cat) { this.cat.laser(laser); this.cat.hideCursor(hidden); } }
+  renderVals() {
+    const names = { idle: 'Đứng', walk: 'Đi', run: 'Chạy', sit: 'Ngồi', sleep: 'Ngủ', swatL: 'Tát trái', swatR: 'Tát phải', roll: 'Lăn tròn', dizzy: 'Chóng mặt', stretch: 'Vươn vai', stalk: 'Rình', pounce: 'Vồ', loaf: 'Nằm', groom: 'Liếm lông', yawn: 'Ngáp', tilt: 'Nghiêng đầu', purr: 'Rừ rừ' };
+    const play = (n) => () => this.cat && this.cat.play(n);
+    return {
+      menuOpen: !!this.state.menu, menuX: (this.state.menu ? this.state.menu[0] : 0) + 'px', menuY: (this.state.menu ? this.state.menu[1] : 0) + 'px',
+      items: ['Cắt', 'Sao chép', 'Dán', 'Đổi tên', 'Chia sẻ', 'Chuyển vào thùng rác'].map((name, i) => ({ name, pick: this.shut, enter: () => this.setState({ over: i }), bg: this.state.over === i ? '#2563D9' : 'transparent', ink: this.state.over === i ? '#FFFFFF' : '#2B2444' })),
+      openMenu: (e) => {
+        e.preventDefault(); const el = this.stageEl; if (!el) return; const b = el.getBoundingClientRect(), k = el.offsetWidth / b.width;
+        const x = Math.min((e.clientX - b.left) * k, el.offsetWidth - 220), y = Math.min((e.clientY - b.top) * k, el.offsetHeight - 200);
+        this.setState({ menu: [x, y], over: -1 }); this.cat && this.cat.menu([x, y, 210, 190]);
+      },
+      closeMenu: (e) => { if (this.state.menu && !(e.target.closest && e.target.closest('button'))) this.shut(); },
+      stage: this.stage, canvas: this.canvas, label: names[this.state.now], laserOn: this.state.laser, laserLabel: this.state.laser ? 'Tắt laser' : 'Bật laser',
+      hiddenOn: this.state.hidden, cursorLabel: this.state.hidden ? 'Hiện con trỏ' : 'Ẩn con trỏ',
+      toggleLaser: () => this.pointer(!this.state.laser, false),
+      toggleCursor: () => { const h = !this.state.hidden; this.pointer(h || this.state.laser, h); },
+      moves: [['Chạy', 'run'], ['Vồ', 'pounce'], ['Tát', 'swatL'], ['Lăn tròn', 'roll'], ['Rừ rừ', 'purr'], ['Chóng mặt', 'dizzy'], ['Liếm lông', 'groom'], ['Ngủ', 'sleep']].map((m) => ({ name: m[0], go: play(m[1]) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

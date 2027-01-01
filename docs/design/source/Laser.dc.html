@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chấm laser</title>
+<script src="./support.js"></script>
+<script src="./catcur.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#B23A24}a:hover{color:#8E2B18}
+</style>
+</helmet>
+<div ref="{{ root }}" style="width: 1280px; min-height: 1200px; box-sizing: border-box; padding: 56px; background: #E3E0F3; font-family: 'Be Vietnam Pro', sans-serif; color: #2B2444">
+  <h1 style="margin: 0 0 32px; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Chấm laser</h1>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px">
+    <div>
+      <div style="position: relative; height: 320px; border-radius: 20px; background: #FFFFFF; overflow: hidden">
+        <div style="position: absolute; left: 236px; top: 66px"><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Gửi báo cáo tuần</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Trả lời email</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Đặt lịch họp</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Kiểm tra bản build</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Dọn thư mục tải về</div></div>
+        <canvas data-pose="sit" data-w="180" data-h="160" data-s="0.96" data-yaw="1.05" data-x="96" data-y="126" role="img" aria-label="Catcur ngồi cạnh ô đang chọn" style="display: block; position: absolute; left: 81px; top: 77px; width: 180px; height: 160px"></canvas>
+        <svg width="560" height="320" viewBox="0 0 560 320" aria-hidden="true" style="position: absolute; left: 0; top: 0; "><path transform="translate(243 156) scale(1)" d="M0 0v23l5.500-5 3.700 8.700 4-1.700-3.700-8.500H17z" fill="#1E2433" stroke="#FFF" stroke-width="1.600" stroke-linejoin="round"/></svg><canvas data-pose="laser" data-w="560" data-h="320" data-x="243" data-y="156" data-s="1" data-mode="" aria-hidden="true" style="display: block; position: absolute; left: 0; top: 0; width: 560px; height: 320px"></canvas>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Cỡ thật. Mèo dừng bên cạnh, cách điểm click ít nhất 16 pt.</p>
+    </div>
+    <div>
+      <div style="position: relative; height: 320px; border-radius: 20px; background: #FFFFFF; overflow: hidden"><svg width="576" height="320" viewBox="0 0 576 320" aria-hidden="true" style="position: absolute; left: 0; top: 0; "><path transform="translate(250 130) scale(8)" d="M0 0v23l5.500-5 3.700 8.700 4-1.700-3.700-8.500H17z" fill="#1E2433" stroke="#FFF" stroke-width="1.600" stroke-linejoin="round"/></svg><canvas data-pose="laser" data-w="576" data-h="320" data-x="250" data-y="130" data-s="8" data-mode="" role="img" aria-label="Chấm laser phóng to 8 lần, tâm trùng đầu mũi tên" style="display: block; position: absolute; left: 0; top: 0; width: 576px; height: 320px"></canvas></div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Phóng to 8 lần. Lõi 7 pt, quầng sáng tan dần tới 22 pt.</p>
+    </div>
+    <div>
+      <div style="position: relative; height: 320px; border-radius: 20px; background: #FFFFFF; overflow: hidden">
+        <div style="position: absolute; left: 236px; top: 66px"><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Gửi báo cáo tuần</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Trả lời email</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Đặt lịch họp</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Kiểm tra bản build</div><div style="height: 36px; display: flex; align-items: center; gap: 12px; font-size: 15px"><span style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #5C5479; border-radius: 4px"></span>Dọn thư mục tải về</div></div>
+        <canvas data-pose="sit" data-w="180" data-h="160" data-s="0.96" data-yaw="1.05" data-x="96" data-y="126" role="img" aria-label="Catcur ngồi cạnh ô đang chọn" style="display: block; position: absolute; left: 81px; top: 77px; width: 180px; height: 160px"></canvas>
+        <canvas data-pose="laser" data-w="560" data-h="320" data-x="243" data-y="156" data-s="1.4" data-mode="" aria-hidden="true" style="display: block; position: absolute; left: 0; top: 0; width: 560px; height: 320px"></canvas>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Ẩn con trỏ gốc: chỉ còn chấm laser làm con trỏ.</p>
+    </div>
+    <div>
+      <div style="position: relative; height: 320px; border-radius: 20px; background: #FFFFFF; overflow: hidden"><canvas data-pose="laser" data-w="576" data-h="320" data-x="288" data-y="160" data-s="11.2" data-mode="" role="img" aria-label="Chấm laser khi ẩn con trỏ, phóng to 8 lần" style="display: block; width: 576px; height: 320px"></canvas></div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Chấm to hơn 1,4 lần: lõi 10 pt, quầng sáng 31 pt.</p>
+    </div>
+  </div>
+  <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div><div style="height: 180px; border-radius: 20px; overflow: hidden; background: #1C1638"><canvas data-pose="laser" data-w="378" data-h="180" data-x="189" data-y="90" data-s="2" data-mode="" role="img" aria-label="Đứng yên: sáng đều." style="display: block; width: 378px; height: 180px"></canvas></div><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Đứng yên: sáng đều.</p></div>
+<div><div style="height: 180px; border-radius: 20px; overflow: hidden; background: #1C1638"><canvas data-pose="laser" data-w="378" data-h="180" data-x="189" data-y="90" data-s="2" data-mode="move" role="img" aria-label="Di chuyển: để lại vệt sáng 0,14 giây." style="display: block; width: 378px; height: 180px"></canvas></div><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Di chuyển: để lại vệt sáng 0,14 giây.</p></div>
+<div><div style="height: 180px; border-radius: 20px; overflow: hidden; background: #FFFFFF"><canvas data-pose="laser" data-w="378" data-h="180" data-x="189" data-y="90" data-s="2" data-mode="click" role="img" aria-label="Click: lõi co lại, vòng sáng lan ra 0,32 giây." style="display: block; width: 378px; height: 180px"></canvas></div><p style="margin: 16px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500">Click: lõi co lại, vòng sáng lan ra 0,32 giây.</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.root = (el) => { this.el = el; }; }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { this.stop && this.stop(); clearTimeout(this.wait); }
+  start() {
+    if (!window.Catcur || !this.el) { this.wait = setTimeout(() => this.start(), 60); return; }
+    this.stop = window.Catcur.board(this.el);
+  }
+  renderVals() { return Object.assign({ root: this.root }, {}); }
+}
+</script>
+</body>
+</html>

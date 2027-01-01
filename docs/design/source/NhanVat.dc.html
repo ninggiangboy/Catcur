@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhân vật Catcur</title>
+<script src="./support.js"></script>
+<script src="./catcur.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#B23A24}a:hover{color:#8E2B18}
+</style>
+</helmet>
+<div ref="{{ root }}" style="width: 1280px; min-height: 890px; box-sizing: border-box; padding: 56px; background: #E3E0F3; font-family: 'Be Vietnam Pro', sans-serif; color: #2B2444; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: grid; grid-template-columns: 400px 300px 1fr; gap: 40px; align-items: end">
+    <canvas data-pose="sit" data-w="400" data-h="440" data-s="3.5" data-yaw="1.05" data-y="372" data-x="215" role="img" aria-label="Catcur ngồi, nhìn nghiêng" style="display: block; width: 400px; height: 440px; "></canvas>
+    <div><canvas data-pose="sit" data-w="300" data-h="330" data-s="2.6" data-yaw="1.05" data-y="272" data-x="166" data-bones="1" role="img" aria-label="Khung xương của Catcur" style="display: block; width: 300px; height: 330px; "></canvas></div>
+    <div style="align-self: center">
+      <h1 style="margin: 0 0 20px; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Nhân vật</h1>
+      <p style="margin: 0 0 14px; font-size: 17px; line-height: 1.55">Catcur là mèo xanh đêm, vẽ phẳng bằng một đường bao liền. Màu chỉ nằm ở hai mắt khác nhau, vòng cổ đỏ có chuông và chóp đuôi tím.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55">Mọi hình trên trang này vẽ từ cùng một khung 3D, không dùng ảnh.</p>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px">
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="0.001" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Phải</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="0.785" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Phải trước</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="1.571" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Trước</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="2.356" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Trái trước</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="3.142" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Trái</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="3.927" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Trái sau</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="4.712" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Sau</div>
+<div style="text-align: center; font-size: 14px; font-weight: 500"><canvas data-pose="walk" data-w="140" data-h="150" data-yaw="5.498" data-s="1.05" data-y="122"  aria-hidden="true" style="display: block; width: 140px; height: 150px; "></canvas>Phải sau</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #2A2256; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Thân</span><span style="font-size: 13px">#2A2256</span></div>
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #A08CFF; color: #1B1530; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Chóp đuôi</span><span style="font-size: 13px">#A08CFF</span></div>
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #4FA3FF; color: #0E1730; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Mắt trái</span><span style="font-size: 13px">#4FA3FF</span></div>
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #3FD6A0; color: #08261B; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Mắt phải</span><span style="font-size: 13px">#3FD6A0</span></div>
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #FF5A5F; color: #2B0D12; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Vòng cổ</span><span style="font-size: 13px">#FF5A5F</span></div>
+<div style="height: 84px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; background: #CDC2FF; color: #1C1638; display: flex; flex-direction: column; justify-content: space-between"><span style="font-size: 15px; font-weight: 600">Viền</span><span style="font-size: 13px">#CDC2FF</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":890}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.root = (el) => { this.el = el; }; }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { this.stop && this.stop(); clearTimeout(this.wait); }
+  start() {
+    if (!window.Catcur || !this.el) { this.wait = setTimeout(() => this.start(), 60); return; }
+    this.stop = window.Catcur.board(this.el);
+  }
+  renderVals() { return Object.assign({ root: this.root }, {}); }
+}
+</script>
+</body>
+</html>

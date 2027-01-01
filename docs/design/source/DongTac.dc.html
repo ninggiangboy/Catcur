@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Động tác của Catcur</title>
+<script src="./support.js"></script>
+<script src="./catcur.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#B23A24}a:hover{color:#8E2B18}
+</style>
+</helmet>
+<div ref="{{ root }}" style="width: 1280px; min-height: 1305px; box-sizing: border-box; padding: 56px; background: #E3E0F3; font-family: 'Be Vietnam Pro', sans-serif; color: #2B2444">
+  <h1 style="margin: 0 0 32px; font-size: 56px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Động tác</h1>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="walk" data-w="236" data-h="220" data-s="1.5" data-yaw="0.7" data-y="184"  role="img" aria-label="Đi" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Đi</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Chuột đi xa hoặc bị mèo che</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Bước chân khớp quãng đường</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="run" data-w="236" data-h="220" data-s="1.3" data-yaw="0.35" data-y="170" data-x="122" role="img" aria-label="Chạy" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Chạy</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Cần nhanh hơn 260 pt/giây</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Lấy đà, phanh, trượt chân</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="pounce" data-w="236" data-h="220" data-s="1.2" data-yaw="0.45" data-y="186" data-x="112" role="img" aria-label="Vồ" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Vồ</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Click ở xa</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Rình 0,32 giây, bay 0,4 giây</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="swatL" data-w="236" data-h="220" data-s="1.5" data-yaw="0.6" data-y="184"  role="img" aria-label="Tát" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Tát</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Click ở gần</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">0,5 giây, đổi chân liên tục</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="stalk" data-w="236" data-h="220" data-s="1.2" data-yaw="0.5" data-y="172" data-x="130"  role="img" aria-label="Rình" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Rình</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Rê laser nhè nhẹ gần mèo</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Lắc hông rồi tát hai cái</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="roll" data-w="236" data-h="220" data-s="1.5" data-yaw="0.5" data-y="164"  role="img" aria-label="Lăn tròn" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Lăn tròn</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Cuộn chuột</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Nhanh chậm theo lực cuộn</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="purr" data-w="236" data-h="220" data-s="1.5" data-yaw="1.2" data-y="188"  role="img" aria-label="Rừ rừ" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Rừ rừ</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Lắc chuột nhẹ</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">2,6 giây</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="dizzy" data-w="236" data-h="220" data-s="1.5" data-yaw="1.2" data-y="188"  role="img" aria-label="Chóng mặt" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Chóng mặt</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Lắc chuột mạnh</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">2,3 giây, rồi lắc đầu</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="groom" data-w="236" data-h="220" data-s="1.5" data-yaw="1.1" data-y="184"  role="img" aria-label="Liếm lông" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Liếm lông</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Tự làm khi rảnh</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">3 giây</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="yawn" data-w="236" data-h="220" data-s="1.5" data-yaw="1.2" data-y="184"  role="img" aria-label="Ngáp" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Ngáp</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Tự làm khi rảnh</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">1,7 giây</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="loaf" data-w="236" data-h="220" data-s="1.55" data-yaw="0.7" data-y="172"  role="img" aria-label="Nằm" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Nằm</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Chuột yên 14 giây</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Mắt lim dim</p>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px 24px 24px">
+      <canvas data-pose="sleep" data-w="236" data-h="220" data-s="1.55" data-yaw="0.6" data-y="172"  role="img" aria-label="Ngủ" style="display: block; width: 236px; height: 220px"></canvas>
+      <h2 style="margin: 12px 0 6px; font-size: 22px; font-weight: 800">Ngủ</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 500">Chuột yên 32 giây</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C5479">Thức dậy thì vươn vai</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1305}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.root = (el) => { this.el = el; }; }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { this.stop && this.stop(); clearTimeout(this.wait); }
+  start() {
+    if (!window.Catcur || !this.el) { this.wait = setTimeout(() => this.start(), 60); return; }
+    this.stop = window.Catcur.board(this.el);
+  }
+  renderVals() { return Object.assign({ root: this.root }, {}); }
+}
+</script>
+</body>
+</html>

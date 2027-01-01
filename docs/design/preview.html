@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catcur design preview</title>
+<style>
+body { margin: 0; background: #E3E0F3; color: #2B2444; font: 15px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; }
+#stage { position: relative; height: 620px; overflow: hidden; user-select: none; touch-action: none; border-bottom: 1px solid #CDC2FF; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro { position: relative; max-width: 440px; padding: 32px; }
+h1 { margin: 0; font-size: 48px; line-height: 1; }
+h2 { margin: 32px 32px 0; font-size: 22px; }
+.controls { position: absolute; left: 32px; right: 32px; bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#state { min-width: 80px; font-weight: 600; }
+button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #FFF; color: #2B2444; font: inherit; font-weight: 600; }
+button:focus-visible { outline: 3px solid #2B2444; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; padding: 16px 32px; }
+.card { background: #FFF; border-radius: 16px; padding: 12px; text-align: center; }
+.card canvas { display: block; margin: 0 auto; width: 160px; height: 160px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="intro">
+    <h1>Catcur</h1>
+    <p>Move the pointer and the cat follows. Click near it to swat, far away to pounce. Scroll to roll, shake gently to purr, shake hard to make it dizzy.</p>
+  </div>
+  <canvas id="cat" role="img" aria-label="Catcur following the pointer"></canvas>
+  <div class="controls" id="controls"><span id="state" aria-live="polite">sit</span></div>
+</div>
+<h2>Directions</h2>
+<div class="grid" id="directions"></div>
+<h2>Poses</h2>
+<div class="grid" id="poses"></div>
+<script src="source/catcur.js"></script>
+<script>
+(function () {
+  var controls = document.getElementById('controls');
+  var cat = Catcur.live(document.getElementById('stage'), document.getElementById('cat'), function (name) {
+    document.getElementById('state').textContent = name;
+  }, 1.4);
+
+  function button(label, action) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', function () { action(b); });
+    controls.appendChild(b);
+  }
+  ['run', 'pounce', 'swatL', 'stalk', 'roll', 'purr', 'dizzy', 'groom', 'sleep'].forEach(function (name) {
+    button(name, function () { cat.play(name); });
+  });
+  var hidden = false;
+  button('Hide cursor', function (b) {
+    hidden = !hidden;
+    cat.hideCursor(hidden);
+    b.textContent = hidden ? 'Show cursor' : 'Hide cursor';
+  });
+
+  function card(parent, label, pose, yaw) {
+    var box = document.createElement('div'), c = document.createElement('canvas');
+    box.className = 'card';
+    Object.assign(c.dataset, { pose: pose, yaw: yaw, w: 160, h: 160, s: 1, y: 128 });
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', label);
+    box.append(c, label);
+    document.getElementById(parent).appendChild(box);
+  }
+  ['Right', 'Front right', 'Front', 'Front left', 'Left', 'Back left', 'Back', 'Back right'].forEach(function (label, i) {
+    card('directions', label, 'walk', i * Math.PI / 4 + 0.001);
+  });
+  ['idle', 'walk', 'run', 'sit', 'loaf', 'sleep', 'swatL', 'swatR', 'stalk', 'pounce', 'roll', 'purr', 'dizzy', 'groom', 'yawn', 'tilt', 'stretch'].forEach(function (name) {
+    card('poses', name, name, 0.7);
+  });
+  Catcur.board(document.body);
+})();
+</script>
+</body>
+</html>
