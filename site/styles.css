@@ -48,7 +48,6 @@ nav { display: flex; gap: 8px; }
   font-weight: 500; text-decoration: none; }
 .button:hover { opacity: 0.85; }
 .meta { color: var(--muted); font: 12px/1.6 var(--mono); }
-.note { color: var(--muted); font-size: 13px; }
 
 .stage { min-width: 0; max-width: 440px; }
 #desk { position: relative; height: 420px; border-radius: 16px; overflow: hidden; background: var(--stage); user-select: none; touch-action: pan-y; }
