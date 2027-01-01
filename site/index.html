@@ -33,9 +33,12 @@
       <img src="/images/icon.png" width="56" height="56" alt="">
       <h1>A cat that runs after your pointer</h1>
       <p>Catcur is a sticker cat that lives over every app on your Mac. A laser dot marks the exact point you click, and the cat stops beside it, never on top of it.</p>
-      <a class="button" href="/playground">Try it in your browser</a>
-      <p class="meta">macOS 14 or later · Apple silicon and Intel</p>
-      <p class="note">Version 1.0 is not released yet. For now you <a href="#build">build it from source</a>.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/ninggiangboy/Catcur/releases/latest">Download for Mac</a>
+        <a href="/playground">Try it in your browser</a>
+      </div>
+      <p class="meta">Version 0.1.0 · macOS 14 or later · Apple silicon and Intel</p>
+      <p class="note">An early release, not notarized by Apple. <a href="#install">How to open it the first time</a>.</p>
     </div>
   </header>
 
@@ -88,17 +91,24 @@
       <ul>
         <li><h3>Hiding the system cursor</h3><p>It relies on an undocumented macOS property, so an update could break it. The cursor may reappear over the Dock.</p></li>
         <li><h3>Custom text cursors and menus</h3><p>A page with its own text cursor, or a menu drawn inside a web page, is not recognized.</p></li>
-        <li><h3>Still to do</h3><p>There are no sounds yet, and the app uses more CPU than its <a href="https://github.com/ninggiangboy/Catcur/blob/main/docs/performance-results.md">targets</a> allow.</p></li>
+        <li><h3>CPU use</h3><p>On a MacBook Air M2 it takes about 25% of one core while running and 6% while sitting, more than its <a href="https://github.com/ninggiangboy/Catcur/blob/main/docs/performance-results.md">targets</a>.</p></li>
+        <li><h3>Early release</h3><p>There are no sounds yet. It has been tested on Apple silicon with macOS 27, not on Intel or older versions.</p></li>
       </ul>
     </section>
 
-    <section aria-labelledby="build">
-      <h2 id="build">Build it</h2>
-      <p>With Xcode installed, this builds <code>build/Catcur.app</code>, signed for your Mac only. It has no Dock icon: look for the cat head in the menu bar.</p>
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <ol>
+        <li><h3>Download</h3><p>Get the .dmg from the <a href="https://github.com/ninggiangboy/Catcur/releases/latest">latest release</a> and open it.</p></li>
+        <li><h3>Drag</h3><p>Put Catcur in the Applications folder, then open it from there. It has no Dock icon: look for the cat head in the menu bar.</p></li>
+        <li><h3>Allow</h3><p>Apple has not notarized the app, so macOS blocks it once. In System Settings, open Privacy &amp; Security and choose Open Anyway.</p></li>
+      </ol>
+      <p>Prefer the terminal? This replaces step 3.</p>
       <div class="command">
-        <code id="command">git clone https://github.com/ninggiangboy/Catcur &amp;&amp; cd Catcur &amp;&amp; scripts/build-app.sh</code>
+        <code id="command">xattr -dr com.apple.quarantine /Applications/Catcur.app</code>
         <button type="button" id="copy">Copy</button>
       </div>
+      <p>To build it yourself, clone the <a href="https://github.com/ninggiangboy/Catcur">repository</a> and run <code>scripts/build-app.sh</code> with Xcode installed.</p>
     </section>
 
     <footer>

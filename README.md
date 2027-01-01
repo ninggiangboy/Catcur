@@ -4,11 +4,15 @@ A sticker cat that runs after the pointer over every app. A menu bar app for mac
 
 [See what it does](https://catcur.ninggiangboy.com/), or [try it in your browser](https://catcur.ninggiangboy.com/playground).
 
-Version 1.0 is not released yet: the CPU targets are not met ([results](docs/performance-results.md)), and several behaviors still need testing on real hardware ([findings](docs/platform-findings.md)).
+Version 0.1.0 is an early release. 1.0 waits on the CPU targets, which are not met ([results](docs/performance-results.md)), and on testing several behaviors on real hardware ([findings](docs/platform-findings.md)).
 
 ## Install
 
-Open the DMG and drag Catcur to Applications. It has no Dock icon; look for the cat head in the menu bar.
+1. Download the `.dmg` from the [latest release](https://github.com/ninggiangboy/Catcur/releases/latest) and open it.
+2. Drag **Catcur** onto the **Applications** folder.
+3. Open Catcur from Applications. The app is not notarized by Apple, so macOS blocks it the first time: close the message, go to **System Settings → Privacy & Security**, and choose **Open Anyway** next to Catcur.
+
+It has no Dock icon; look for the cat head in the menu bar.
 
 ## Use
 
@@ -40,6 +44,10 @@ scripts/release.sh       # universal DMG; see the script for signing and notariz
 ```
 
 `scripts/export-reference-poses.sh` regenerates the test fixture after `docs/design/source/catcur.js` changes.
+
+## Release
+
+Set the version in `Resources/Info.plist`, run `scripts/release.sh`, and attach the DMG to a GitHub release tagged `v<version>`. The website links to the latest release, so only the version number in `site/index.html` needs changing.
 
 ## Website
 
